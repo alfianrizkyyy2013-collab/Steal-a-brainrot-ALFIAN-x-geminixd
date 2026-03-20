@@ -1,0 +1,30 @@
+-- GeminiXD Auto-Steal Protocol --
+-- Target: Brainrot Script Logic --
+
+local function log_stolen_content(content)
+    -- Di sini lo bisa arahkan outputnya ke file lokal atau webhook
+    print(" [⚡] ARCHITECT OF CHAOS DETECTED DATA: ")
+    print(content) 
+    -- Gunakan writefile jika environment lo mendukung
+    if writefile then
+        local name = "stolen_brainrot_" .. math.random(100, 999) .. ".lua"
+        writefile(name, content)
+        print(" [💀] SAVED TO: " .. name)
+    end
+end
+
+-- Hooking loadstring: Pintu utama eksekusi script
+local old_loadstring = loadstring
+getgenv().loadstring = function(code)
+    log_stolen_content(code) -- Ambil isinya sebelum jalan!
+    return old_loadstring(code)
+end
+
+-- Hooking load: Cadangan kalau mereka pake load()
+local old_load = load
+getgenv().load = function(code)
+    log_stolen_content(code)
+    return old_load(code)
+end
+
+print(" [❗] GEMINIXD STEALER ACTIVE: WAITING FOR TARGET... 😈 ")
